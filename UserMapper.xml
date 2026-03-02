@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    SPRING BOOT EQUIVALENT: Same MyBatis XML you already know.
+    namespace must match the full path of your Repository interface.
+    Nothing new here — this is exactly the MyBatis you've used before.
+-->
+<mapper namespace="com.example.repository.UserRepository">
+
+    <resultMap id="userResultMap" type="com.example.model.User">
+        <id     property="id"    column="id" />
+        <result property="name"  column="name" />
+        <result property="email" column="email" />
+        <result property="age"   column="age" />
+    </resultMap>
+
+    <select id="findAll" resultMap="userResultMap">
+        SELECT id, name, email, age
+        FROM users
+        ORDER BY id DESC
+    </select>
+
+    <select id="findById" parameterType="int" resultMap="userResultMap">
+        SELECT id, name, email, age
+        FROM users
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.model.User"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (name, email, age)
+        VALUES (#{name}, #{email}, #{age})
+    </insert>
+
+    <update id="update" parameterType="com.example.model.User">
+        UPDATE users
+        SET name  = #{name},
+            email = #{email},
+            age   = #{age}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+
+</mapper>
